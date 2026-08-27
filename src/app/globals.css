@@ -1,26 +1,214 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ios-bg: #f2f2f7;
+  --ios-base: #ffffff;
+  --ios-elevated: #ffffff;
+  --ios-fill: #e5e5ea;
+  --ios-fill-2: #d1d1d6;
+  --ios-label: #000000;
+  --ios-secondary: rgba(60, 60, 67, 0.6);
+  --ios-tertiary: rgba(60, 60, 67, 0.3);
+  --ios-separator: rgba(60, 60, 67, 0.12);
+  --ios-blue: #007aff;
+  --ios-green: #34c759;
+  --ios-orange: #ff9500;
+  --ios-red: #ff3b30;
+  --ios-indigo: #5856d6;
+  --ios-gray: #8e8e93;
+  --ios-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--ios-bg);
+  color: var(--ios-label);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ios-fill-2);
+  border-radius: 99px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-blur {
+  background: rgba(242, 242, 247, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.ios-card {
+  background: var(--ios-base);
+  border-radius: 20px;
+  box-shadow: var(--ios-shadow);
+}
+
+.ios-grouped {
+  background: var(--ios-base);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ios-hairline {
+  border-bottom: 0.5px solid var(--ios-separator);
+}
+
+.ios-section-label {
+  padding: 0 16px 6px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.08px;
+  color: var(--ios-secondary);
+  text-transform: uppercase;
+}
+
+.ios-field {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: var(--ios-bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 15px;
+  outline: none;
+}
+
+.ios-field:focus {
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.18);
+}
+
+.ios-btn {
+  border: none;
+  background: var(--ios-fill);
+  color: var(--ios-label);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 590;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.ios-btn:active {
+  opacity: 0.72;
+  transform: scale(0.98);
+}
+
+.ios-btn-blue {
+  background: var(--ios-blue);
+  color: #fff;
+}
+
+.ios-btn-tinted {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--ios-blue);
+}
+
+.ios-btn-orange {
+  background: rgba(255, 149, 0, 0.14);
+  color: #c93400;
+}
+
+.ios-seg {
+  display: flex;
+  padding: 2px;
+  background: rgba(118, 118, 128, 0.12);
+  border-radius: 9px;
+}
+
+.ios-seg button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ios-label);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 590;
+}
+
+.ios-seg button.is-on {
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04), 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ios-search {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: rgba(118, 118, 128, 0.12);
+  border-radius: 10px;
+  padding: 9px 12px 9px 34px;
+  font-size: 16px;
+  outline: none;
+}
+
+input[type="range"].ios-slider {
+  appearance: none;
+  height: 4px;
+  background: var(--ios-fill-2);
+  border-radius: 99px;
+}
+
+input[type="range"].ios-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+.ios-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--ios-fill-2);
+  border-top-color: var(--ios-gray);
+  border-radius: 50%;
+  animation: ios-spin 0.8s linear infinite;
+}
+
+@keyframes ios-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ios-sheet-backdrop {
+  background: rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
